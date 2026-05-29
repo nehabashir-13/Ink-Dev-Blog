@@ -1,0 +1,68 @@
+---
+title: "Building a Blog with Next.js and MDX: Everything You Need to Know"
+date: "2026-05-20"
+author: "Unknown"
+excerpt: "MDX lets you use JSX in your markdown content. Combine that with Next.js and you have the ultimate developer blogging stack."
+tags: ["Next.js", "MDX", "Web Dev", "Tutorial"]
+featured: true
+coverImage: "https://images.unsplash.com/photo-1627398242454-45a1465c2479?w=1200&q=80"
+---
+
+# Building a Blog with Next.js and MDX
+
+MDX is one of those technologies that once you use it, you can't imagine going back. It's markdown — but with superpowers.
+
+## What is MDX?
+
+MDX is a format that lets you seamlessly write JSX in your Markdown documents. This means you can embed interactive React components right inside your blog posts.
+
+```mdx
+# My Post
+
+Here is some markdown content.
+
+<MyCustomChart data={chartData} />
+
+And more markdown below it.
+```
+
+## Why Next.js?
+
+Next.js gives us:
+
+- **App Router** for file-system routing
+- **Static Generation** for blazing-fast blogs
+- **Image Optimization** built-in
+- **TypeScript** support out of the box
+
+## Setting Up
+
+### Install Dependencies
+
+```bash
+npm install @next/mdx @mdx-js/loader @mdx-js/react
+npm install remark-gfm rehype-highlight rehype-slug
+npm install gray-matter reading-time
+```
+
+### Configure next.config.ts
+
+```typescript
+import createMDX from "@next/mdx";
+import remarkGfm from "remark-gfm";
+
+const withMDX = createMDX({
+  options: {
+    remarkPlugins: [remarkGfm],
+    rehypePlugins: [rehypeSlug, rehypeHighlight],
+  },
+});
+
+export default withMDX(nextConfig);
+```
+
+## The Result
+
+A blazing-fast, SEO-optimized blog where your posts are just MDX files. No database required. No CMS overhead. Just files, git, and pure developer joy.
+
+The content lives alongside your code — version controlled, easy to edit, and infinitely flexible.
